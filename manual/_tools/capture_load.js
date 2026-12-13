@@ -16,7 +16,7 @@ const EX={
     live:{cat:'창고',sub:'경량품 저장창고',partition:false},snow:{Ct:'1.1'},seis:{soil:'S2',sysIdx:'9'}},
 };
 const FREEZE=`(()=>{const T=new Date(2026,9,14,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();sessionStorage.setItem('pwa-banner-dismissed','1');}catch(e){}})()`;
-const HIDE='.pwa-banner,#pwa-banner,#mm-toast{display:none!important}';
+const HIDE='.mm-hdr{position:static!important}.pwa-banner,#pwa-banner,#mm-toast{display:none!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__find=sel=>{if(sel.startsWith('up:')){const [a,b]=sel.slice(3).split('|');const e=[...document.querySelectorAll(a)].find(__vis);return e?e.closest(b):null;}
  if(sel.startsWith('nth:')){const [q,i]=sel.slice(4).split('|');return [...document.querySelectorAll(q)].filter(__vis)[+i]||null;}
