@@ -28,7 +28,7 @@ window.__tab=t=>{__mmLoad.goTab(t);window.scrollTo(0,0);};
 window.__ex=()=>JSON.parse(JSON.stringify({in:__mmLoad.st,R:__mmLoad.R}));`;
 const CB=i=>`nth:.main-body > .card > .cb > *|${i}`;
 const SHOTS=[
- {id:'s01_overview',pre:"__run('A',0)",clip:'viewport',m:[['.hdr-tabs','작업 탭 · 매뉴얼'],['.sum-bar','요약 스트립 D · L · S · W · Cs · 연직지배'],['.prog-bar','진행 표시'],[CB(0),'프로젝트명 · 용도'],[CB(1),'지역 · 중요도 · 높이 · 층수'],[CB(3),'기본풍속 V₀ · 지상설하중 Sg'],['.fab-wrap','도움말 · 가이드']]},
+ {id:'s01_overview',pre:"__run('A',0)",clip:'viewport',m:[['.hdr-tabs','작업 탭 · 매뉴얼'],['.sum-bar','요약 스트립 D · L · S · W · Cs · 연직지배'],['.prog-bar','진행 표시'],[CB(0),'프로젝트명 · 용도'],[CB(1),'지역 · 중요도 · 높이 · 층수'],[CB(3),'기본풍속 V₀ · 지상설하중 Sg'],['.fab-wrap > .fab:not(.sub)','안내 · 계산식']]},
  {id:'s02_tabs',clip:'.app-header',m:[['nth:.hdr-tab|0','프로젝트'],['nth:.hdr-tab|1','고정하중 D'],['nth:.hdr-tab|2','활하중 L'],['nth:.hdr-tab|3','적설하중 S'],['nth:.hdr-tab|4','풍하중 W'],['nth:.hdr-tab|5','지진하중 E'],['nth:.hdr-tab|6','하중조합'],['nth:.hdr-tab|7','계산서'],['.tb-manual','매뉴얼'],['.hdr-right','근거 기준']]},
  {id:'s03_project',clip:'.main-body > .card',m:[[CB(0),'프로젝트명 · 건축물 용도'],[CB(1),'시·도(시·군) · 중요도 · 높이 · 층수'],[CB(2),'평면 B · D · 바닥면적 · 지붕 경사'],[CB(3),'V₀ (그림 5.5-1) · Sg (그림 4.2-1)'],[CB(4),'V₀ · Sg 판독 근거(A4 표기)'],[CB(5),'지도 판독 안내'],[CB(6),'자동 연동 정보']]},
  {id:'s04_dead',pre:"__tab(1)",clip:'.main-body > .card',m:[[CB(0),'고정하중 항목표'],[CB(1),'항목 추가'],[CB(2),'고정하중 합계 D'],[CB(3),'근거 · 참고값 안내']]},
@@ -43,7 +43,7 @@ const SHOTS=[
  {id:'s13_seis_c',pre:"__tab(5)",clip:'.main-body > .card',m:[[CB(0),'지진구역 Ⅱ · Z 0.07'],[CB(4),'W — 창고 25% · 적설 20% 포함']]},
  {id:'s14_guide_wind',pre:"__run('A',0);document.querySelector('.fab:not(.sub)').click()",wait:900,post2:"[...document.querySelectorAll('.mo-tab')][4].click()",fixed:true,clip:'.mo-box',m:[]},
  {id:'s15_guide_snow',pre:"[...document.querySelectorAll('.mo-tab')][3].click()",wait:700,fixed:true,clip:'.mo-box',post:"document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))",m:[]},
- {id:'s16_help',pre:"document.querySelector('.fab.sub').click()",wait:800,fixed:true,clip:'.help-mo-box',post:"[...document.querySelectorAll('.help-mo-box button')].find(b=>/✕|닫기/.test(b.textContent)).click()",m:[]},
+ {id:'s16_help',pre:"document.querySelector('.fab:not(.sub)').click()",wait:800,fixed:true,clip:'.mo-box',post:"document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))",m:[]},   // v6.1.14 — 도움말 창이 안내 창 「이용 방법」 탭으로 합쳐짐
  {id:'s17_a4',pre:"__tab(7)",wait:1500,clip:'viewport',m:[['.mm-btn-jpg','JPG 저장'],['.mm-btn-pdf','인쇄 · PDF'],['#report-zone','A4 계산서']]},
  {id:'s18_a4page',clip:'#report-zone',crop:2600,m:[]},
  {id:"s22_proj_menu",pre:"__run('A',0);localStorage.setItem('MANMIN_PROJECT_V1',JSON.stringify({\"사업명\": \"익산시 ○○초등학교 교사동 증축공사\", \"작성자\": \"김만민\", \"연면적\": \"2400\", \"지상층\": \"4\", \"높이\": \"16.2\", \"updated\": \"2026-11-08 10:00\", \"from\": \"내진성능\"}));window.scrollTo(0,0);document.querySelector('.mm-proj-btn').click()",wait:700,clip:'viewport',post:"document.querySelectorAll('.mm-proj-menu').forEach(e=>e.remove())",m:[[".mm-proj-btn", "「🏢 건물개요」 단추(오른쪽 아래)"], [".mm-proj-menu button[data-a=\"save\"]", "저장 — 지금 값 담기"], [".mm-proj-menu button[data-a=\"load\"]", "불러오기"], [".mm-proj-menu button[data-a=\"exp\"]", "파일로 내보내기(.json)"], [".mm-proj-menu button[data-a=\"imp\"]", "파일 가져오기"]]},
